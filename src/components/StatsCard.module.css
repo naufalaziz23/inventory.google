@@ -1,0 +1,76 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color var(--transition);
+  animation: slideUp 0.35s ease both;
+}
+.card:hover { border-color: var(--border-md); }
+
+/* Color left-border accent */
+.primary { border-left: 3px solid var(--red); }
+.accent  { border-left: 3px solid var(--blue); }
+.success { border-left: 3px solid var(--green); }
+.warning { border-left: 3px solid var(--orange); }
+.danger  { border-left: 3px solid var(--red-light); }
+
+/* Icon */
+.iconWrap {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--bg-hover);
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+.icon { font-size: 1.1rem; }
+.primary .iconWrap { background: var(--red-bg); }
+.accent  .iconWrap { background: var(--blue-bg); }
+.success .iconWrap { background: var(--green-bg); }
+.warning .iconWrap { background: var(--orange-bg); }
+
+/* Content */
+.content { display: flex; flex-direction: column; }
+.label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+}
+.valueRow { display: flex; align-items: baseline; gap: 8px; }
+.value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: -0.3px;
+  line-height: 1.1;
+}
+.subtitle { font-size: 0.72rem; color: var(--text-3); margin-top: 4px; }
+
+/* Trend */
+.trend { font-size: 0.68rem; font-weight: 600; padding: 2px 7px; border-radius: var(--radius-full); }
+.trendUp   { color: var(--green); background: var(--green-bg); }
+.trendDown { color: var(--red-light); background: var(--red-bg); }
+
+/* Glow */
+.glowOrb {
+  position: absolute; bottom: -20px; right: -20px;
+  width: 70px; height: 70px;
+  border-radius: 50%; opacity: 0.06; pointer-events: none;
+}
+.primary .glowOrb { background: var(--red); }
+.accent  .glowOrb { background: var(--blue); }
+.success .glowOrb { background: var(--green); }
+.warning .glowOrb { background: var(--orange); }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

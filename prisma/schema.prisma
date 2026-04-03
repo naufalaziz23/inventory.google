@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Ensure Prisma correctly locates the database file on Windows SQLite by using a relative path.
+datasource db {
+  provider = "sqlite"
+}
+
+model Product {
+  id          String   @id @default(uuid())
+  sku         String   @unique
+  name        String
+  description String
+  category    String
+  price       Float
+  cost        Float    @default(0)
+  stock       Int
+  threshold   Int      @default(10)
+  imageUrl    String
+  status      String   @default("active")
+  size        String   @default("")
+  color       String   @default("")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  sales       Sale[]
+}
+
+model Sale {
+  id           String   @id @default(uuid())
+  quantity     Int
+  unitPrice    Float
+  totalPrice   Float
+  customerName String
+  customerEmail String   @default("")
+  status       String   @default("confirmed")
+  notes        String   @default("")
+  createdAt    DateTime @default(now())
+
+  // Relations
+  product      Product  @relation(fields: [productId], references: [id])
+  productId    String
+  productName  String
+}
+
+model Category {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String   @default("")
+}
+
+model Customer {
+  id         String   @id @default(uuid())
+  name       String
+  email      String   @unique
+  phone      String   @default("")
+  orders     Int      @default(0)
+  totalSpent Float    @default(0)
+  status     String   @default("active")
+  joinDate   DateTime @default(now())
+}
